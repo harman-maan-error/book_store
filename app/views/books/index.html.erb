@@ -1,0 +1,96 @@
+<!-- app/views/books/index.html.erb -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Books Collection</h1>
+  <span class="badge bg-secondary fs-6">
+    <%= @books.total_count if @books.respond_to?(:total_count) %> books
+  </span>
+</div>
+
+<!-- Advanced Search Form -->
+<div class="card mb-4">
+  <div class="card-body">
+    <%= form_with url: books_path, method: :get, local: true, class: "row g-3" do |form| %>
+      <div class="col-md-4">
+        <%= form.text_field :search, placeholder: "Search by title...", 
+                            value: params[:search], 
+                            class: "form-control" %>
+      </div>
+      <div class="col-md-3">
+        <%= form.text_field :author, placeholder: "Author name...", 
+                            value: params[:author], 
+                            class: "form-control" %>
+      </div>
+      <div class="col-md-2">
+        <%= form.select :genre_id, 
+                        options_from_collection_for_select(@genres, :id, :name, params[:genre_id]), 
+                        { prompt: "Any Genre" }, 
+                        { class: "form-select" } %>
+      </div>
+      <div class="col-md-2">
+        <%= form.select :publisher_id, 
+                        options_from_collection_for_select(@publishers, :id, :name, params[:publisher_id]), 
+                        { prompt: "Any Publisher" }, 
+                        { class: "form-select" } %>
+      </div>
+      <div class="col-md-1">
+        <%= form.submit "Filter", class: "btn btn-primary w-100" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Books Grid -->
+<div class="row">
+  <% @books.each do |book| %>
+    <div class="col-lg-4 col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">
+            <%= link_to book.title, book_path(book), class: "text-decoration-none" %>
+          </h5>
+          
+          <p class="card-text text-muted mb-2">
+            <i class="fas fa-user"></i> 
+            <% book.authors.each_with_index do |author, index| %>
+              <%= link_to author.name, author_path(author), class: "text-decoration-none" %>
+              <%= ", " unless index == book.authors.count - 1 %>
+            <% end %>
+          </p>
+          
+          <p class="card-text">
+            <small class="text-muted">
+              <%= link_to book.publisher.name, publisher_path(book.publisher), class: "text-decoration-none" %> • 
+              <%= book.publication_year %> • 
+              <%= book.pages %> pages
+            </small>
+          </p>
+          
+          <p class="card-text">
+            <%= truncate(book.description, length: 120) %>
+          </p>
+          
+          <div class="mb-2">
+            <% book.genres.each do |genre| %>
+              <%= link_to genre.name, genre_books_path(genre), 
+                          class: "badge bg-outline-secondary text-decoration-none me-1" %>
+            <% end %>
+          </div>
+        </div>
+        
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <%= link_to "View Details", book_path(book), class: "btn btn-primary btn-sm" %>
+          <% if book.rating > 0 %>
+            <div>
+              <span class="text-warning">★</span>
+              <span><%= book.rating %></span>
+              <% if book.reviews.any? %>
+                <small class="text-muted">(<%= book.reviews.count %> reviews)</small>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+

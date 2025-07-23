@@ -1,0 +1,62 @@
+<!-- app/views/home/about.html.erb -->
+<div class="container mt-5">
+  <h1 class="text-center mb-4">About Our BookStore</h1>
+  
+  <!-- Stats Cards -->
+  <div class="row mb-5">
+    <div class="col-md-3 mb-3">
+      <div class="card text-center border-primary">
+        <div class="card-body">
+          <h3 class="text-primary"><%= @stats[:total_books] %></h3>
+          <p class="card-text">Total Books</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-center border-success">
+        <div class="card-body">
+          <h3 class="text-success"><%= @stats[:total_authors] %></h3>
+          <p class="card-text">Authors</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-center border-warning">
+        <div class="card-body">
+          <h3 class="text-warning"><%= @stats[:total_publishers] %></h3>
+          <p class="card-text">Publishers</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-center border-info">
+        <div class="card-body">
+          <h3 class="text-info"><%= @stats[:total_genres] %></h3>
+          <p class="card-text">Genres</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Content -->
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <div class="card shadow">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4">Our Story</h2>
+          <p class="card-text">
+            Welcome to BookStore, your premier destination for discovering and exploring books from around the world.
+            Founded in 2023, we are passionate about connecting readers with their next favorite book.
+          </p>
+          <p class="card-text">
+            Our collection features <%= @stats[:total_books] %> books from <%= @stats[:total_authors] %> authors,
+            published by <%= @stats[:total_publishers] %> publishers across <%= @stats[:total_genres] %> genres.
+          </p>
+          <p class="card-text">
+            Whether you are looking for the latest bestsellers or timeless classics, we have got something for every reader.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

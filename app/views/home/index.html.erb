@@ -1,0 +1,113 @@
+<!-- app/views/home/index.html.erb -->
+<div class="hero-section bg-primary text-white text-center py-5 mb-5 rounded">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Welcome to BookStore</h1>
+    <p class="lead">Discover, explore, and manage your favorite books</p>
+    <%= link_to "Browse Books", books_path, class: "btn btn-light btn-lg" %>
+  </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-5">
+  <div class="col-md-3 mb-3">
+    <div class="card text-center border-primary">
+      <div class="card-body">
+        <h3 class="text-primary"><%= @stats[:total_books] %></h3>
+        <p class="card-text">Total Books</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card text-center border-success">
+      <div class="card-body">
+        <h3 class="text-success"><%= @stats[:total_authors] %></h3>
+        <p class="card-text">Authors</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card text-center border-warning">
+      <div class="card-body">
+        <h3 class="text-warning"><%= @stats[:total_publishers] %></h3>
+        <p class="card-text">Publishers</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card text-center border-info">
+      <div class="card-body">
+        <h3 class="text-info"><%= @stats[:total_genres] %></h3>
+        <p class="card-text">Genres</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Books -->
+<div class="row">
+  <div class="col-12">
+    <h2 class="mb-4">Recently Added Books</h2>
+    <div class="row">
+      <% @recent_books.each do |book| %>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">
+                <%= link_to book.title, book_path(book), class: "text-decoration-none" %>
+              </h5>
+              <p class="card-text text-muted">
+                By <%= book.display_authors %>
+              </p>
+              <p class="card-text">
+                <small class="text-muted">
+                  <%= book.publisher.name %> • <%= book.publication_year %>
+                </small>
+              </p>
+              <p class="card-text">
+                <%= truncate(book.description, length: 100) %>
+              </p>
+            </div>
+            <div class="card-footer">
+              <%= link_to "View Details", book_path(book), class: "btn btn-primary btn-sm" %>
+              <% if book.rating > 0 %>
+                <span class="float-end">
+                  <span class="text-warning">★</span> <%= book.rating %>
+                </span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <div class="text-center mt-4">
+      <%= link_to "View All Books", books_path, class: "btn btn-outline-primary" %>
+    </div>
+  </div>
+</div>
+
+<!-- Popular Genres -->
+<div class="row mt-5">
+  <div class="col-md-6">
+    <h3>Popular Genres</h3>
+    <div class="list-group">
+      <% @popular_genres.each do |genre| %>
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <%= link_to genre.name, genre_books_path(genre), class: "text-decoration-none" %>
+          <span class="badge bg-primary rounded-pill"><%= genre.book_count %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <h3>Prolific Authors</h3>
+    <div class="list-group">
+      <% @top_authors.each do |author| %>
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <%= link_to author.name, author_path(author), class: "text-decoration-none" %>
+          <span class="badge bg-success rounded-pill"><%= author.book_count %> books</span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
